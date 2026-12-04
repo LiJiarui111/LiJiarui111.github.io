@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: Publications
-description: 
+description:
 nav: true
 nav_order: 2
 ---
@@ -20,5 +20,3 @@ See the <a href="https://scholar.google.com/citations?user=ddq45VQAAAAJ&hl=en">G
 {% bibliography %}
 
 </div>
-
-

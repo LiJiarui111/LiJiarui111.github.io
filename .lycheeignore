@@ -1,2 +1,7 @@
 linkedin.com
 reddit.com
+# sites that block or time out on automated link checkers (links work in a browser)
+ieeexplore.ieee.org
+researchgate.net
+engineeringchallenges.org
+en.coe.pku.edu.cn

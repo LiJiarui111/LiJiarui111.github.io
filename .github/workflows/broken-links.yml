@@ -45,8 +45,8 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Link Checker 🔗
-        uses: lycheeverse/lychee-action@v2.1.0
+        uses: lycheeverse/lychee-action@v2.9.0
         with:
           fail: true
-          # removed md files that include liquid tags
-          args: --user-agent 'curl/7.54' --exclude-path README.md --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --exclude-path _posts/2023-04-24-videos.md --verbose --no-progress './**/*.md' './**/*.html'
+          # removed md files that include liquid tags, and the al-folio template docs (README, CUSTOMIZE, FAQ, INSTALL, CONTRIBUTING)
+          args: --user-agent 'curl/7.54' --root-dir ${{ github.workspace }} --exclude-path '(^|/)(README|CUSTOMIZE|FAQ|INSTALL|CONTRIBUTING)\.md$' --exclude-path _pages/404.md --exclude-path _pages/blog.md --exclude-path _posts/2018-12-22-distill.md --exclude-path _posts/2023-04-24-videos.md --verbose --no-progress './**/*.md' './**/*.html'

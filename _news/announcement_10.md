@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Happy to announce that I passed the PhD qualification exam, I am now officially a PhD candidate at MIT! 
+Happy to announce that I passed the PhD qualification exam, I am now officially a PhD candidate at MIT!
