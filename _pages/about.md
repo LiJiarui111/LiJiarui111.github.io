@@ -12,7 +12,11 @@ profile:
     <p>Walt Disney World, 2023</p>  
 
 news: true # includes a list of news items
-# selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers: # signature works on the homepage, shown in this order (BibTeX keys from _bibliography/papers.bib)
+  - li2026real # TAKT: Real-Time Kinodynamic Multi-Agent Motion Planning
+  - li26adaptive # ACCBS: Adaptive-Horizon Conflict-Based Search (RA-L)
+  - li25fico # FICO: Finite-Horizon Closed-Loop Factorization
+  - su2023sequential # Sequential Manipulation Planning for Over-actuated UAMs (IROS 2023, Best Paper Finalist)
 social: true # includes social icons at the bottom of the page
 ---
 

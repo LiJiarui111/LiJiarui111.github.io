@@ -1,0 +1,45 @@
+---
+---
+{%- comment -%}
+  Compact card for one paper, used by the homepage "Selected Publications" grid
+  (_includes/selected_papers.liquid). The full entry format is in bib.liquid.
+  The whole card links to the paper: html (if a URL) > arXiv > pdf > publications page.
+{%- endcomment -%}
+{%- if entry.html and entry.html contains '://' -%}
+  {%- assign paper_url = entry.html -%}
+{%- elsif entry.arxiv -%}
+  {%- assign paper_url = entry.arxiv | prepend: 'https://arxiv.org/abs/' -%}
+{%- elsif entry.pdf and entry.pdf contains '://' -%}
+  {%- assign paper_url = entry.pdf -%}
+{%- elsif entry.pdf -%}
+  {%- assign paper_url = entry.pdf | prepend: '/assets/pdf/' | relative_url -%}
+{%- else -%}
+  {%- assign paper_url = '/publications/' | relative_url | append: '#' | append: entry.key -%}
+{%- endif -%}
+<article class="paper-card">
+  {% if entry.preview %}
+    <div class="paper-card-thumb">
+      {% if entry.preview contains '://' %}
+        <img src="{{ entry.preview }}" alt="" loading="eager">
+      {% else %}
+        {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
+        {% include figure.liquid loading="eager" path=entry_path sizes="200px" alt="" %}
+      {% endif %}
+    </div>
+  {% endif %}
+  <div class="paper-card-body">
+    <div class="paper-card-meta">
+      {% if entry.abbr %}<span class="paper-card-venue">{{ entry.abbr }}</span>{% endif %}
+      <span class="paper-card-year">{{ entry.year }}</span>
+      <span class="paper-card-links">
+        {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
+        {% if entry.code %}<a href="{{ entry.code }}">Code</a>{% endif %}
+        {% if entry.video %}<a href="{{ entry.video }}">Video</a>{% endif %}
+      </span>
+    </div>
+    <a class="paper-card-title" href="{{ paper_url }}">{{ entry.title }}</a>
+    {% if entry.award_name %}
+      <div class="paper-card-award"><i class="fa-solid fa-trophy"></i> {{ entry.award_name }}</div>
+    {% endif %}
+  </div>
+</article>

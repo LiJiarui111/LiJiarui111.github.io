@@ -1,3 +1,15 @@
-<div class="publications">
-  {% bibliography --group_by none --query @*[selected=true]* %}
+
+<div class="selected-papers">
+  {% if page.selected_papers.first %}
+    {% comment %}
+      page.selected_papers is an ordered list of BibTeX keys (see _pages/about.md);
+      cards render in exactly that order, using the compact _layouts/bib_card.liquid.
+      Keep "{{key}}" without inner spaces: jekyll-scholar splits tag arguments on whitespace.
+    {% endcomment %}
+    {% for key in page.selected_papers %}
+      {% bibliography --group_by none --query @*[key={{key}}] --template bib_card %}
+    {% endfor %}
+  {% else %}
+    {% bibliography --group_by none --query @*[selected=true]* --template bib_card %}
+  {% endif %}
 </div>
