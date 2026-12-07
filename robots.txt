@@ -1,1 +1,1 @@
-User-agent: * Disallow: Sitemap: https://LiJiarui111.github.io/sitemap.xml
+User-agent: * Disallow: Sitemap: https://jiaruili.com/sitemap.xml

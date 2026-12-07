@@ -65,7 +65,7 @@ ninja.data = [{
         title: 'GitHub',
         section: 'Socials',
         handler: () => {
-          window.open("https://github.com/LiJiarui111# your GitHub user name", "_blank");
+          window.open("https://github.com/LiJiarui111", "_blank");
         },
       },{
         id: 'social-linkedin',
