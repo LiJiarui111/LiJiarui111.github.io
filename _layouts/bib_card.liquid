@@ -29,12 +29,20 @@
   {% endif %}
   <div class="paper-card-body">
     <div class="paper-card-meta">
-      {% if entry.abbr %}<span class="paper-card-venue">{{ entry.abbr }}</span>{% endif %}
+      {% if entry.abbr -%}
+        <span class="paper-card-venue">{{ entry.abbr }}</span>
+      {%- endif %}
       <span class="paper-card-year">{{ entry.year }}</span>
       <span class="paper-card-links">
-        {% if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif %}
-        {% if entry.code %}<a href="{{ entry.code }}">Code</a>{% endif %}
-        {% if entry.video %}<a href="{{ entry.video }}">Video</a>{% endif %}
+        {% if entry.arxiv -%}
+          <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+        {%- endif %}
+        {% if entry.code -%}
+          <a href="{{ entry.code }}">Code</a>
+        {%- endif %}
+        {% if entry.video -%}
+          <a href="{{ entry.video }}">Video</a>
+        {%- endif %}
       </span>
     </div>
     <a class="paper-card-title" href="{{ paper_url }}">{{ entry.title }}</a>
